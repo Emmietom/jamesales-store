@@ -1,0 +1,87 @@
+
+<section class="cart-page">
+    <div class="cart-heading">
+        <h1>Shopping Cart</h1>
+        <p>Review your selected products before checkout.</p>
+    </div>
+
+    <div class="cart-container">
+
+        <div class="cart-items">
+            <h2>Your Items</h2>
+
+            {{#each cart}}
+            <div class="cart-item">
+
+                <div class="cart-item-image">
+                    <img src="{{this.image}}" alt="{{this.name}}">
+                </div>
+
+                <div class="cart-item-details">
+                    <h3>{{this.name}}</h3>
+                    <p>₦{{this.price}}</p>
+                  <div class="quantity-controls">
+
+    <form action="/cart/decrease/{{this.id}}" method="POST">
+        <button type="submit">−</button>
+    </form>
+
+    <span>{{this.quantity}}</span>
+
+    <form action="/cart/increase/{{this.id}}" method="POST">
+        <button type="submit">+</button>
+    </form>
+
+</div>
+                </div>
+
+                <div class="cart-item-total">
+                    <strong>₦{{this.total}}</strong>
+                </div>
+
+                <form action="/cart/remove/{{this.id}}" method="POST">
+                    <button type="submit" class="remove-btn">
+                        Remove
+                    </button>
+                </form>
+
+            </div>
+            {{else}}
+            <p class="empty-cart">
+                Your shopping cart is currently empty.
+            </p>
+            {{/each}}
+
+        </div>
+
+        <div class="cart-summary">
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong>₦{{subtotal}}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery</span>
+                <strong>Calculated at checkout</strong>
+            </div>
+
+            <hr>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <h2>₦{{subtotal}}</h2>
+            </div>
+
+            <button class="checkout-btn">
+                Proceed to Checkout
+            </button>
+
+            <a href="/shop" class="continue-shopping">
+                Continue Shopping
+            </a>
+        </div>
+
+    </div>
+</section>

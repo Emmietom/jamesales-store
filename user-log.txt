@@ -1,0 +1,6 @@
+Emmanuel Thomas
+Platform: win32
+Hostname: DESKTOP-46L4JVK
+CPU Count: 4
+Free Memory: 3.01 GB
+Total Memory: 7.89 GB

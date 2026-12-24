@@ -1,0 +1,8 @@
+<h2>{{title}}</h2>
+<p>About us</p>
+
+<ul>
+    {{#each users}}
+    <li>{{this.name}} - Role: {{this.role}} - Email: {{this.email}}</li>
+    {{/each}}
+</ul>
